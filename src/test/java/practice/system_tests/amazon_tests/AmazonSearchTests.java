@@ -4,10 +4,11 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import practice.system_tests.BaseTest;
+import practice.system_tests.Config;
 
 public class AmazonSearchTests extends BaseTest {
 
-    private static final String AMAZON_HOME_PAGE_URL = "https://www.amazon.com/";
+    private static final String AMAZON_HOME_PAGE_URL = Config.get("amazonUrl");
 
     @BeforeEach
     void amazonTestsSetUp(){
