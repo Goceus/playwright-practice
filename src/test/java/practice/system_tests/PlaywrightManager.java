@@ -24,14 +24,38 @@ public class PlaywrightManager {
     private BrowserContext browserContext;
 
     public void start() {
+        String browserType = Config.get("browser").toString();
+        boolean headless = Boolean.parseBoolean(Config.get("headless"));
+
         playwright = Playwright.create();
 
-        browser = playwright.chromium().launch(
-                new BrowserType.LaunchOptions()
-                        .setHeadless(false)
+        switch (browserType.toLowerCase()) {
+
+            case "chrome":
+                browser = playwright.chromium().launch(
+                        new BrowserType.LaunchOptions()
+                                .setHeadless(headless)
+                                .setArgs(java.util.Arrays.asList("--start-maximized"))
+                );
+                break;
+
+            case "firefox":
+                browser = playwright.firefox().launch(
+                        new BrowserType.LaunchOptions()
+                                .setHeadless(headless)
+                                .setArgs(java.util.Arrays.asList("--start-maximized"))
+                );
+                break;
+
+            default:
+                throw new IllegalArgumentException("Unknown browser type: " + browserType);
+        }
+
+        browserContext = browser.newContext(
+                new Browser.NewContextOptions()
+                        .setViewportSize(null) // THIS is what actually allows full screen
         );
 
-        browserContext = browser.newContext();
         page = browserContext.newPage();
     }
 
